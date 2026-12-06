@@ -89,6 +89,22 @@ Astro uses `https://airdraft.app` for canonical/social URLs, the sitemap, and it
 deployment. This is a build-time setting; changing a runtime Worker variable does
 not update generated pages.
 
+### Development site
+
+`https://dev.airdraft.app` is the development copy of the website, served by the
+`airdraft-marketing-dev` Worker (`wrangler.jsonc` environment `dev`). Its build
+sets `PUBLIC_SITE_ENV=dev`: every page is `noindex`, `robots.txt` disallows all
+crawlers, PostHog stays off, and the Pricing and Get Airdraft license buttons
+open the Polar Sandbox checkout from `scripts/licensing-sandbox.json`
+(`checkout_url`), so test purchases use Polar's test cards and never reach the
+production merchant account. Production builds drop the sandbox link entirely.
+The same Cloudflare Access application as `airdraft.app` must cover the
+`dev.airdraft.app` hostname before deploying.
+
+- `pnpm --filter @airdraft/marketing build:dev` builds `dist-dev/`.
+- `pnpm --filter @airdraft/marketing deploy:dev:check` adds a Wrangler dry run.
+- `pnpm --filter @airdraft/marketing deploy:dev` builds and deploys it.
+
 For **Cloudflare Workers Builds** connected to this monorepo:
 
 | Setting           | Value                                                                                                    |
