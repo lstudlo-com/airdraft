@@ -28,7 +28,7 @@ export const ja: PageCopy = {
   support: {
     title: "Airdraft サポート：権限、ショートカット、モデル",
     description:
-      "権限、ショートカット、モデルに関する Airdraft のよくある問題を解決するか、不具合を報告できます。",
+      "インストール、権限、音声入力、モデル、ライセンスに関する Airdraft のよくある問題を解決するか、不具合を報告できます。",
     heading: "サポート",
   },
   privacy: {

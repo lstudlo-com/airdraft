@@ -28,7 +28,7 @@ export const es: PageCopy = {
   support: {
     title: "Ayuda de Airdraft: permisos, atajos y modelos",
     description:
-      "Soluciona problemas habituales de Airdraft con permisos, atajos y modelos, o informa de un error.",
+      "Soluciona problemas habituales de Airdraft al instalar, con permisos, dictado, modelos y licencias, o informa de un error.",
     heading: "Ayuda",
   },
   privacy: {
